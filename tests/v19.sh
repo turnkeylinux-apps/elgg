@@ -4,7 +4,17 @@ umask 077
 
 result=${TKL_TEST_RESULT:?TKL_TEST_RESULT is required}
 app_password=${TKL_TEST_APP_PASS:?TKL_TEST_APP_PASS is required}
-base=https://localhost
+if [[ -n ${TKL_TEST_BASE:-} ]]; then
+    base=$TKL_TEST_BASE
+else
+    # Use the configured public address while connecting to this server locally.
+    authority=$(python3 -c 'from libinithooks import inithooks_cache; print(inithooks_cache.read("APP_DOMAIN") or "")')
+    test -n "$authority"
+    read -r test_host test_port < <(python3 -c 'import sys; from urllib.parse import urlsplit; u=urlsplit("//"+sys.argv[1]); h=u.hostname or ""; print(("["+h+"]") if ":" in h else h, u.port or 443)' "$authority")
+    test -n "$test_host"
+    base="https://$authority"
+    curl() { command curl --noproxy '*' --connect-to "$test_host:$test_port:127.0.0.1:443" "$@"; }
+fi
 cookie=/tmp/tkl-elgg-cookie.$$
 page=/tmp/tkl-elgg-page.$$
 headers=/tmp/tkl-elgg-headers.$$

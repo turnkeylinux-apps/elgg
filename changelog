@@ -1,3 +1,11 @@
+turnkey-elgg-19.1 (1) turnkey; urgency=low
+
+  * Ask for the address visitors use, so initial requests reach the site.
+  * Allow the site address and administrator email or password to be changed
+    independently through Confconsole.
+
+ -- Liraz Siri <liraz@liraz.org>  Sat, 28 Nov 2026 06:30:00 +0000
+
 turnkey-elgg-19.0.3 (1) turnkey; urgency=medium
 
   * Highlights:
